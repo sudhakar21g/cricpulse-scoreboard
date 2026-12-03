@@ -1765,16 +1765,46 @@ export default function App() {
     <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans pb-16 selection:bg-emerald-500 selection:text-slate-950">
       <style>{`
         @media print {
-          body * { visibility: hidden; }
-          #official-pdf-sheet, #official-pdf-sheet * { visibility: visible; }
-          #official-pdf-sheet {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            background: white !important;
+          @page { margin: 8mm; size: auto; }
+          html, body {
+            background: #ffffff !important;
             color: #0f172a !important;
-            padding: 12px !important;
+            height: auto !important;
+            overflow: visible !important;
+          }
+          body > #root > div > *:not(.print-pdf-modal) {
+            display: none !important;
+          }
+          .print-pdf-modal {
+            position: static !important;
+            inset: auto !important;
+            display: block !important;
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: visible !important;
+          }
+          .print-pdf-modal > div {
+            max-height: none !important;
+            max-width: 100% !important;
+            overflow: visible !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+          }
+          .print-pdf-scroll {
+            overflow: visible !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+          }
+          #official-pdf-sheet {
+            box-shadow: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            max-width: 100% !important;
           }
           .no-print { display: none !important; }
         }
@@ -3520,7 +3550,7 @@ export default function App() {
       {/* OFFICIAL MATCH SUMMARY & CUSTOMIZABLE PDF EXPORT MODAL               */}
       {/* ==================================================================== */}
       {showPdfModal && innings1 && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div className="print-pdf-modal fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
           <div className="bg-[#0e1525] border border-slate-700 rounded-3xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
             {/* Modal Top Customizer Bar */}
             <div className="no-print px-5 py-4 bg-[#090e1a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
@@ -3590,7 +3620,7 @@ export default function App() {
             </div>
 
             {/* PRINTABLE WHITE OFFICIAL REPORT SHEET */}
-            <div className="overflow-y-auto p-4 sm:p-6 bg-slate-100">
+            <div className="print-pdf-scroll overflow-y-auto p-4 sm:p-6 bg-slate-100">
               <div
                 id="official-pdf-sheet"
                 className="bg-white text-slate-900 rounded-2xl p-6 shadow-md border border-slate-200 max-w-4xl mx-auto"
